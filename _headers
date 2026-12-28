@@ -1,0 +1,6 @@
+# WORKER_ORIGIN = "https://assembly-worker.kdy007018.workers.dev"
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://assembly-worker.kdy007018.workers.dev; img-src 'self' data: https://assembly-worker.kdy007018.workers.dev; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer

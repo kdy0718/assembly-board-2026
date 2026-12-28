@@ -1,1 +1,113 @@
-﻿init
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 학생총회 실시간 현황판</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.3L18.8 8 12 11.7 5.2 8 12 4.3zM5 9.8l6 3.3v6.5l-6-3.3V9.8zm8 9.8v-6.5l6-3.3v6.5l-6 3.3z"/>
+        </svg>
+        <span class="brand-title">2026 학생총회 실시간 현황판</span>
+      </div>
+      <span class="phase-badge phase-prep" id="headerPhaseBadge">준비 중</span>
+    </div>
+    <div class="header-sub">
+      <span class="updated-label" id="lastUpdatedText">실시간 현황판 연결 중...</span>
+      <button type="button" class="refresh-btn" id="manualRefreshBtn">최신화</button>
+    </div>
+    <div class="banner banner-stale hidden" id="staleBanner">갱신 지연 (STALE) · 본부 현황 데이터가 35초 이상 갱신되지 않았습니다.</div>
+    <div class="banner banner-net hidden" id="netErrorBanner">연결 불안정 · 서버 재연결을 시도하고 있습니다.</div>
+    <nav class="tab-bar" id="mainTabBar" role="tablist" aria-label="현황판 메뉴">
+      <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="quorum" id="tabBtnQuorum">정족수·인원</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="live" id="tabBtnLive">진행 현황</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="votes" id="tabBtnVotes">
+        <span>개표 결과</span>
+        <span class="tab-count hidden" id="voteTabCount">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="container" id="mainContent">
+    <section class="tab-panel" id="panelQuorum" role="tabpanel">
+      <div class="card hero-card">
+        <div class="card-eyebrow">시스템 집계 인원</div>
+        <div class="big-count" id="quorumCountValue">현황판 준비 중</div>
+        <div class="quorum-ratio" id="quorumRatioText">현재 -명 / 개의정족수 -명</div>
+        <div class="progress-rail" aria-hidden="true">
+          <div class="progress-bar" id="quorumProgressFill"></div>
+        </div>
+        <div class="quorum-status-row">
+          <span class="quorum-pill" id="quorumRemainBadge">집계 대기 중</span>
+          <span class="quorum-pct" id="quorumPctText">0.0%</span>
+        </div>
+      </div>
+      <div class="card disclaimer-card">
+        <p class="disclaimer-text">본 수치는 출입 이벤트 집계이며, 최종 정족수 판정은 학생증 확인 및 의장단 선언에 따릅니다.</p>
+      </div>
+    </section>
+
+    <section class="tab-panel hidden" id="panelLive" role="tabpanel">
+      <div class="compact-strip">
+        <span>시스템 집계 인원</span>
+        <strong id="compactCountText">-명</strong>
+      </div>
+      <div class="notice-card hidden" id="urgentNoticeCard">
+        <span class="notice-tag">긴급 공지</span>
+        <p class="notice-body" id="urgentNoticeText"></p>
+      </div>
+      <div class="card">
+        <div class="card-eyebrow">현재 진행 안건 · 상태</div>
+        <div class="live-status-title" id="liveStatusTitle">현황판 준비 중</div>
+      </div>
+      <div class="card">
+        <div class="card-eyebrow">현재 발언자</div>
+        <div class="speaker-name" id="liveSpeakerName">발언자 대기 중</div>
+      </div>
+      <div class="card hidden" id="adminMediaCard">
+        <div class="media-header">
+          <span class="card-eyebrow">배포 자료 이미지</span>
+          <span class="zoom-hint">터치하여 확대</span>
+        </div>
+        <button type="button" class="media-thumb-btn" id="openMediaModalBtn" aria-label="자료 이미지 크게 보기">
+          <img id="adminMediaImg" alt="총회 배포 자료">
+        </button>
+        <p class="media-caption" id="adminMediaCaption"></p>
+      </div>
+      <div class="card">
+        <div class="card-eyebrow">안건 진행 목록</div>
+        <ul class="agenda-list" id="liveAgendaList"></ul>
+      </div>
+    </section>
+
+    <section class="tab-panel hidden" id="panelVotes" role="tabpanel">
+      <div class="card empty-card" id="voteEmptyState">아직 게시된 개표 결과가 없습니다.</div>
+      <div class="hidden" id="voteResultsWrap">
+        <div class="card" id="latestVoteCard"></div>
+        <div class="history-section hidden" id="prevVotesSection">
+          <button type="button" class="history-toggle" id="togglePrevVotesBtn" aria-expanded="false">이전 개표 결과 보기</button>
+          <div class="history-list hidden" id="prevVotesList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop hidden" id="imageZoomModal" role="dialog" aria-modal="true" aria-label="자료 이미지 확대 보기">
+    <div class="modal-topbar">
+      <span class="modal-caption" id="modalImageCaption"></span>
+      <button type="button" class="modal-close-btn" id="closeMediaModalBtn">닫기</button>
+    </div>
+    <div class="modal-body">
+      <img id="modalZoomImg" alt="확대된 총회 자료">
+    </div>
+  </div>
+
+  <div class="toast hidden" id="boardToast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
