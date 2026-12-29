@@ -10,12 +10,12 @@
     phasePostQuorum: "개의 완료 · 진행 중",
     phasePaused: "일시 중단",
     phaseClosed: "폐회",
-    connecting: "실시간 현황판 연결 중...",
+    connecting: "실시간 데이터 연결 중...",
     updatedPrefix: "기준 시각 ",
     refreshBtn: "최신화",
-    staleBanner: "갱신 지연 (STALE) · 본부 현황 데이터가 35초 이상 갱신되지 않았습니다.",
+    staleBanner: "데이터가 35초 이상 갱신되지 않았습니다. 잠시만 기다려 주십시오.",
     netErrorBanner: "연결 불안정 · 서버 재연결을 시도하고 있습니다.",
-    preparingFallback: "현황판 준비 중",
+    preparingFallback: "데이터 준비 중",
     quorumWaitingOpen: "집계 개시 대기 중",
     quorumPreOpenBadge: "집계 개시 전",
     quorumMetBadge: "개의정족수 충족",
@@ -29,16 +29,22 @@
     latestVoteEyebrow: "최신 개표 결과",
     prevVotesShow: "이전 개표 결과 보기",
     prevVotesHide: "이전 개표 결과 접기",
-    toastRefreshed: "최신 현황으로 갱신되었습니다.",
-    toastRetrying: "연결이 지연되고 있습니다. 자동 재시도합니다."
+    toastRefreshed: "최신 데이터로 갱신되었습니다.",
+    toastRetrying: "연결이 지연되고 있습니다. 재시도합니다."
   };
 
   const GET_TIMEOUT = 8000, INIT_JITTER = 1200, WAKE_JITTER = 2000, STALE_MS = 35000, COOLDOWN_MS = 5000;
   const BACKOFF = [15000, 30000, 60000];
   const MEDIA_RE = /^[0-9]{13,15}-[0-9a-f]{16}\.(webp|jpg|png)$/;
   const $ = (id) => document.getElementById(id);
-  const fn = (n) => n.toLocaleString("ko-KR");
-  const ft = (ts) => (ts && Number.isFinite(ts) ? new Date(ts).toLocaleTimeString("ko-KR", { hour12: false }) : "-");
+  const fn = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  const DAYS = "일월화수목금토";
+  const p2 = (n) => String(n).padStart(2, "0");
+  const ft = (ts) => {
+    if (!ts || !Number.isFinite(ts) || ts <= 0) return "-";
+    const d = new Date(ts + 32400000);
+    return `${p2(d.getUTCMonth() + 1)}.${p2(d.getUTCDate())}(${DAYS[d.getUTCDay()]}) ${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())}`;
+  };
 
   let lastAsm = null, lastEp = 0, lastRev = 0, lastUpd = 0, lastSt = null, lastPh = null;
   let prevOpen = false, pollSec = 15, errs = 0, timer = null, abortCtrl = null, cdUntil = 0, cdTimer = null, mUrl = "", mCap = "";
