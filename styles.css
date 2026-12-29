@@ -89,4 +89,4 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;background:rgba(10,14,2
 .modal-body img{max-width:100%;max-height:100%;object-fit:contain}
 .toast{position:fixed;left:16px;right:16px;bottom:18px;z-index:50;padding:10px 14px;border-radius:10px;background:#1e293b;border:1px solid #475569;color:var(--text);font-size:.84rem;text-align:center}
 
-css @media (max-width: 768px) { body::before { background-size: 80% auto; background-position: center 20%; background-repeat: no-repeat; } }
+@media (max-width: 768px) { body::before { background-size: 80% auto; background-position: center 20%; background-repeat: no-repeat; } }

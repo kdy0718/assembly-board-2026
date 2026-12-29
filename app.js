@@ -13,7 +13,7 @@
     connecting: "실시간 데이터 연결 중...",
     updatedPrefix: "기준 시각 ",
     refreshBtn: "최신화",
-    staleBanner: "데이터가 35초 이상 갱신되지 않았습니다. 잠시만 기다려 주십시오.",
+    staleBanner: "데이터가 35초 이상 갱신되지 않았습니다.대기해 주십시오.",
     netErrorBanner: "연결 불안정 · 서버 재연결을 시도하고 있습니다.",
     preparingFallback: "데이터 준비 중",
     quorumWaitingOpen: "집계 개시 대기 중",
@@ -253,12 +253,17 @@
 
   const closeModal = () => $("imageZoomModal").classList.add("hidden");
 
-  $("staleBanner").textContent = UI_TEXT.staleBanner;
-  $("netErrorBanner").textContent = UI_TEXT.netErrorBanner;
-  $("lastUpdatedText").textContent = UI_TEXT.connecting;
-  $("manualRefreshBtn").textContent = UI_TEXT.refreshBtn;
-  $("voteEmptyState").textContent = UI_TEXT.votesEmpty;
-  $("togglePrevVotesBtn").textContent = UI_TEXT.prevVotesShow;
+  const syncText = (id, key) => {
+    const n = $(id), t = n && n.textContent ? n.textContent.trim() : "";
+    if (t) UI_TEXT[key] = t;
+    else if (n) n.textContent = UI_TEXT[key];
+  };
+  syncText("staleBanner", "staleBanner");
+  syncText("netErrorBanner", "netErrorBanner");
+  syncText("lastUpdatedText", "connecting");
+  syncText("manualRefreshBtn", "refreshBtn");
+  syncText("voteEmptyState", "votesEmpty");
+  syncText("togglePrevVotesBtn", "prevVotesShow");
 
   $("mainTabBar").addEventListener("click", (e) => { const b = e.target.closest("[data-tab]"); if (b) selectTab(b.dataset.tab); });
   $("manualRefreshBtn").addEventListener("click", () => {
