@@ -1,33 +1,32 @@
 (()=>{
 "use strict";
 const WORKER_ORIGIN="https://assembly-worker.kdy007018.workers.dev";
-// Centralized editable Korean UI text labels
 const UI_TEXT={
- phasePreparing:"준비 중",
- phasePreQuorum:"개의 전 집계",
- phasePostQuorum:"개의 완료 · 진행 중",
- phasePaused:"일시 중단",
- phaseClosed:"폐회",
- connecting:"실시간 데이터 연결 중...",
- updatedPrefix:"기준 시각 ",
- refreshBtn:"최신화",
- staleBanner:"데이터가 35초 이상 갱신되지 않았습니다.대기해 주십시오.",
- netErrorBanner:"연결 불안정 · 서버 재연결을 시도하고 있습니다.",
- preparingFallback:"데이터 준비 중",
- quorumWaitingOpen:"집계 개시 대기 중",
- quorumPreOpenBadge:"집계 개시 전",
- quorumMetBadge:"개의정족수 충족",
- quorumUnsetBadge:"정족수 미설정",
- quorumRemainPrefix:"개의까지 ",
- quorumRemainSuffix:"명 남음",
- majorityPrefix:"가결 요건: 현장 인원 과반수 찬성 (",
- majorityWait:"집계 대기)",
- speakerWaiting:"발언자 대기 중",
- voteWaitDisc:"개표 결과 집계 대기 중",
- voteWaitNone:"아직 논의가 진행되지 않았습니다",
- voteExtra:"별도 표결",
- toastRefreshed:"최신 데이터로 갱신되었습니다.",
- toastRetrying:"연결이 지연되고 있습니다. 재시도합니다."
+phasePreparing:"준비 중",
+phasePreQuorum:"개의 전 집계",
+phasePostQuorum:"개의 완료 · 진행 중",
+phasePaused:"일시 중단",
+phaseClosed:"폐회",
+connecting:"실시간 데이터 연결 중...",
+updatedPrefix:"기준 시각 ",
+refreshBtn:"최신화",
+staleBanner:"데이터가 35초 이상 갱신되지 않았습니다.대기해 주십시오.",
+netErrorBanner:"연결 불안정 · 서버 재연결을 시도하고 있습니다.",
+preparingFallback:"데이터 준비 중",
+quorumWaitingOpen:"집계 개시 대기 중",
+quorumPreOpenBadge:"집계 개시 전",
+quorumMetBadge:"개의정족수 충족",
+quorumUnsetBadge:"정족수 미설정",
+quorumRemainPrefix:"개의까지 ",
+quorumRemainSuffix:"명 남음",
+majorityPrefix:"가결 요건: 현장 인원 과반수 찬성 (",
+majorityWait:"집계 대기)",
+speakerWaiting:"발언자 대기 중",
+voteWaitDisc:"개표 결과 집계 대기 중",
+voteWaitNone:"아직 논의가 진행되지 않았습니다",
+voteExtra:"별도 표결",
+toastRefreshed:"최신 데이터로 갱신되었습니다.",
+toastRetrying:"연결이 지연되고 있습니다. 재시도합니다."
 };
 const T=UI_TEXT,$=(i)=>document.getElementById(i),MRE=/^[0-9]{13,15}-[0-9a-f]{16}\.(webp|jpg|png)$/;
 const RS=["미논의","논의 진행중","가결","부결"],RK={"가결":"pass","부결":"fail","논의 진행중":"disc","미논의":"none"},TABS=["quorum","live","votes"];
@@ -93,7 +92,7 @@ $("quorumRemainBadge").className=met?"quorum-pill is-met":"quorum-pill";
 $("compactCountText").textContent=off?T.preparingFallback:`${fn(c)}명`;rMaj(c);
 const on=typeof d.openingNote==="string"?d.openingNote.trim():"";$("liveOpeningNote").textContent=on;$("liveOpeningNote").classList.toggle("hidden",!on);
 $("liveSpeakerName").textContent=typeof d.speaker==="string"&&d.speaker.trim()?d.speaker.trim():T.speakerWaiting;
-const nt=typeof d.notice==="string"?d.notice.trim():"";$("urgentNoticeText").textContent=nt;$("urgentNoticeCard").classList.toggle("hidden",!nt);
+const nt=typeof d.notice==="string"?d.notice.trim():"",nc=$("urgentNoticeCard"),tn=d.noticeTone;$("urgentNoticeText").textContent=nt;nc.classList.toggle("hidden",!nt);if(tn==="navy"||tn==="teal")nc.dataset.tone=tn;else delete nc.dataset.tone;
 const mc=$("adminMediaCard"),md=d.media;
 if(md&&md.visible===true&&typeof md.id==="string"&&MRE.test(md.id)){
 const nu=`${WORKER_ORIGIN}/media/${md.id}`;mCap=typeof md.caption==="string"?md.caption:"";
