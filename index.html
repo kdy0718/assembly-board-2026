@@ -11,15 +11,8 @@
 <header class="app-header">
 <div class="header-top">
 <div class="brand">
-<svg class="brand-icon" viewBox="0 0 28 28" aria-hidden="true">
-<rect width="28" height="28" rx="6" fill="#001B54"/>
-<path d="M14 3.5l1.3 3 3-1.2-1.2 3 3 1.2-3 1.2 1.2 3-3-1.2-1.3 3-1.3-3-3 1.2 1.2-3-3-1.2 3-1.2-1.2-3 3 1.2z" fill="#44C1C4"/>
-<rect x="12.2" y="16.8" width="3.6" height="7.6" rx=".8" fill="#FFF"/>
-</svg>
-<div class="brand-copy">
 <span class="brand-eyebrow">UNIST STUDENT GENERAL ASSEMBLY</span>
 <span class="brand-title">UNIST 비상학생총회 실시간 데이터</span>
-</div>
 </div>
 <span class="phase-badge phase-prep" id="headerPhaseBadge">준비 중</span>
 </div>
@@ -39,12 +32,13 @@
 </nav>
 </header>
 <main class="container" id="mainContent">
+<aside class="notice-card hidden" id="urgentNoticeCard" role="region" aria-label="긴급 공지">
+<span class="notice-tag">긴급 공지</span>
+<p class="notice-body" id="urgentNoticeText"></p>
+</aside>
 <section class="tab-panel" id="panelQuorum" role="tabpanel">
 <div class="card hero-card">
-<div class="kpi-head">
-<span class="card-eyebrow">시스템 집계 인원</span>
-<span class="quorum-pill" id="quorumRemainBadge">집계 대기 중</span>
-</div>
+<div class="card-eyebrow">시스템 집계 인원</div>
 <div class="big-count" id="quorumCountValue">데이터 준비 중</div>
 <div class="kpi-meta-row">
 <span class="quorum-ratio" id="quorumRatioText">현재 -명 / 개의정족수 -명</span>
@@ -52,6 +46,9 @@
 </div>
 <div class="progress-rail" aria-hidden="true">
 <div class="progress-bar" id="quorumProgressFill"></div>
+</div>
+<div class="quorum-delta">
+<span class="quorum-pill" id="quorumRemainBadge">집계 대기 중</span>
 </div>
 </div>
 <div class="card disclaimer-card">
@@ -68,17 +65,13 @@
 <span class="strip-label">시스템 집계 인원</span>
 <strong id="compactCountText">-명</strong>
 </div>
-<div class="notice-card hidden" id="urgentNoticeCard">
-<span class="notice-tag">긴급 공지</span>
-<p class="notice-body" id="urgentNoticeText"></p>
-</div>
-<div class="card editorial-card">
+<div class="card">
 <div class="card-eyebrow">현재 진행 안건 · 상태</div>
-<div class="live-status-title" id="liveStatusTitle">데이터 준비 중</div>
+<div class="context-line live-status-title" id="liveStatusTitle">데이터 준비 중</div>
 </div>
-<div class="card editorial-card">
+<div class="card">
 <div class="card-eyebrow">현재 발언자</div>
-<div class="speaker-name" id="liveSpeakerName">발언자 대기 중</div>
+<div class="context-line speaker-name" id="liveSpeakerName">발언자 대기 중</div>
 </div>
 <div class="card hidden" id="adminMediaCard">
 <div class="media-header">
