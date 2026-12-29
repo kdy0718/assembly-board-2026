@@ -30,11 +30,11 @@ const UI_TEXT={
  toastRetrying:"연결이 지연되고 있습니다. 재시도합니다."
 };
 const T=UI_TEXT,$=(i)=>document.getElementById(i),MRE=/^[0-9]{13,15}-[0-9a-f]{16}\.(webp|jpg|png)$/;
-const RS=["미논의","논의 진행중","가결","부결"],RK={"가결":"pass","부결":"fail","논의 진행중":"disc","미논의":"none"};
+const RS=["미논의","논의 진행중","가결","부결"],RK={"가결":"pass","부결":"fail","논의 진행중":"disc","미논의":"none"},TABS=["quorum","live","votes"];
 const DEF=["제안 설명","질의응답 및 토론","표결 진행","개표 및 결과 발표"],BK=[15000,30000,60000];
 const fn=(n)=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,","),p2=(n)=>String(n).padStart(2,"0");
 const ft=(t)=>{if(!(t>0&&t<9e15))return"-";const d=new Date(t+324e5);return`${p2(d.getUTCMonth()+1)}.${p2(d.getUTCDate())}(${"일월화수목금토"[d.getUTCDay()]}) ${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())}`;};
-let lAsm=null,lEp=0,lRev=0,lUpd=0,lSt=null,lPh=null,pSec=15,errs=0,tm=null,ac=null,cd=0,cdt=null,mUrl="",mCap="";
+let lAsm=null,lEp=0,lRev=0,lUpd=0,lSt=null,lPh=null,pSec=15,errs=0,tm=null,ac=null,cd=0,cdt=null,mUrl="",mCap="",uTab=false,iTab=false;
 const el=(g,c,x)=>{const n=document.createElement(g);if(c)n.className=c;if(x!==undefined)n.textContent=String(x);return n;};
 const clr=(n)=>{while(n.firstChild)n.removeChild(n.firstChild);};
 const toast=(m)=>{const t=$("boardToast");if(t.hideTimer)clearTimeout(t.hideTimer);t.textContent=m;t.classList.remove("hidden");t.hideTimer=setTimeout(()=>{t.classList.add("hidden");t.hideTimer=null;},3e3);};
@@ -53,7 +53,7 @@ const rAg=(ls)=>{
 const box=$("liveAgendaList");clr(box);
 ls.forEach((a,i)=>{
 const b=el("div",a.active?"agenda-box is-current":"agenda-box"),sl=el("div","step-list");
-a.steps.forEach((s,k)=>{const r=el("div","step-row");r.append(el("span","step-label",s),el("span","step-line"),el("span",`step-dot${k<a.done?" is-done":a.active&&k===a.done?" is-now":""}`));sl.appendChild(r);});
+a.steps.forEach((s,k)=>{const r=el("div","step-row"),b=k<a.done?[" is-done","완료"]:a.active&&k===a.done?[" is-now","진행중"]:["","예정"];r.append(el("span","step-label",s),el("span","step-line"),el("span",`step-badge${b[0]}`,b[1]));sl.appendChild(r);});
 b.append(el("div","agenda-box-title",`${i+1}. ${a.title}`),sl);box.appendChild(b);
 });
 };
@@ -79,7 +79,7 @@ $("tabBtnVotes").classList.toggle("has-results",fin>0);$("voteTabCount").textCon
 const uStale=(d)=>$("staleBanner").classList.toggle("hidden",!(d.updatedAt>0&&d.serverNow-d.updatedAt>35e3));
 const render=(d)=>{
 const st=d.eventStatus||"PREPARING",ph=d.displayPhase==="POST_QUORUM"||d.isOpened===true?"POST_QUORUM":"PRE_QUORUM";
-if(lPh!==ph){lPh=ph;tab(ph==="POST_QUORUM"?"live":"quorum");}
+lPh=ph;if(!iTab){iTab=true;if(!uTab)tab(TABS.includes(d.defaultTab)?d.defaultTab:"quorum");}
 lSt=st;if(d.updatedAt>lUpd)lUpd=d.updatedAt;
 const[pt,pc]=pMeta(st,ph);$("headerPhaseBadge").textContent=pt;$("headerPhaseBadge").className=pc;
 $("lastUpdatedText").textContent=d.updatedAt>0?`${T.updatedPrefix}${ft(d.updatedAt)}`:T.preparingFallback;uStale(d);
@@ -125,7 +125,7 @@ finally{clearTimeout(tid);if(ac===c){ac=null;sched();}}
 const closeM=()=>$("imageZoomModal").classList.add("hidden");
 [["staleBanner","staleBanner"],["netErrorBanner","netErrorBanner"],["lastUpdatedText","connecting"],["manualRefreshBtn","refreshBtn"]].forEach(([i,k])=>{const n=$(i),t=n.textContent.trim();if(t)T[k]=t;else n.textContent=T[k];});
 const l0=agendas(null);rAg(l0);rVt(l0,[]);
-$("mainTabBar").addEventListener("click",(e)=>{const b=e.target.closest("[data-tab]");if(b)tab(b.dataset.tab);});
+$("mainTabBar").addEventListener("click",(e)=>{const b=e.target.closest("[data-tab]");if(b){uTab=true;tab(b.dataset.tab);}});
 $("manualRefreshBtn").addEventListener("click",()=>{if(Date.now()<cd)return;const b=$("manualRefreshBtn");cd=Date.now()+5e3;b.disabled=true;if(cdt)clearInterval(cdt);cdt=setInterval(()=>{const r=Math.ceil((cd-Date.now())/1e3);if(r<=0){clearInterval(cdt);cdt=null;b.disabled=false;b.textContent=T.refreshBtn;}else b.textContent=`${r}초`;},250);errs=0;void load(true);});
 $("openMediaModalBtn").addEventListener("click",()=>{if(!mUrl)return;$("modalZoomImg").src=mUrl;$("modalImageCaption").textContent=mCap;$("imageZoomModal").classList.remove("hidden");});
 $("closeMediaModalBtn").addEventListener("click",closeM);

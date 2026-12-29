@@ -69,9 +69,9 @@ button{font-family:inherit;cursor:pointer}
 .step-row{display:flex;align-items:center;gap:10px}
 .step-label{font-size:.84rem;font-weight:500;color:#111827}
 .step-line{flex:1;height:1px;background:var(--bd);min-width:16px}
-.step-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;background:var(--w);border:1.5px solid var(--bs)}
-.step-dot.is-done{background:var(--t1);border-color:var(--t1)}
-.step-dot.is-now{background:var(--ok);border-color:var(--ok)}
+.step-badge{border-radius:999px;border:1px solid var(--bs);padding:2px 8px;min-width:46px;font-size:11px;font-weight:600;line-height:1.2;text-align:center;flex-shrink:0;color:var(--tm);background:var(--w)}
+.step-badge.is-done{border-color:var(--t1);color:var(--t1);background:#F3F4F6}
+.step-badge.is-now{border-color:var(--ok);color:var(--ok);background:#ECFDF5}
 .media-header{margin-bottom:10px}
 .media-header .card-eyebrow{margin:0}
 .media-thumb-btn{display:block;width:100%;padding:0;border:1px solid var(--bd);border-radius:8px;overflow:hidden;background:var(--g);cursor:zoom-in}
