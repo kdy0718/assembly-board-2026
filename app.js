@@ -91,6 +91,7 @@ $("quorumPctText").textContent=`${pct.toFixed(1)}%`;
 $("quorumRemainBadge").textContent=off?T.quorumPreOpenBadge:met?T.quorumMetBadge:q>0?`${T.quorumRemainPrefix}${fn(q-c)}${T.quorumRemainSuffix}`:T.quorumUnsetBadge;
 $("quorumRemainBadge").className=met?"quorum-pill is-met":"quorum-pill";
 $("compactCountText").textContent=off?T.preparingFallback:`${fn(c)}명`;rMaj(c);
+const on=typeof d.openingNote==="string"?d.openingNote.trim():"";$("liveOpeningNote").textContent=on;$("liveOpeningNote").classList.toggle("hidden",!on);
 $("liveSpeakerName").textContent=typeof d.speaker==="string"&&d.speaker.trim()?d.speaker.trim():T.speakerWaiting;
 const nt=typeof d.notice==="string"?d.notice.trim():"";$("urgentNoticeText").textContent=nt;$("urgentNoticeCard").classList.toggle("hidden",!nt);
 const mc=$("adminMediaCard"),md=d.media;
